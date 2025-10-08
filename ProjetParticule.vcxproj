@@ -227,6 +227,8 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="baseObject.cpp" />
+    <ClCompile Include="Collision.cpp" />
+    <ClCompile Include="constraint.cpp" />
     <ClCompile Include="particule.cpp" />
     <ClCompile Include="src\main.cpp" />
     <ClCompile Include="src\ofApp.cpp" />
@@ -235,6 +237,8 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="baseObject.h" />
+    <ClInclude Include="Collision.h" />
+    <ClInclude Include="constraint.h" />
     <ClInclude Include="particule.h" />
     <ClInclude Include="src\ofApp.h" />
     <ClInclude Include="testVector.h" />

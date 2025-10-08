@@ -1,10 +1,17 @@
-#include "ofApp.h"
+﻿#include "ofApp.h"
 #include <numbers>
-#include "..//testVector.h";
+#include "..//testVector.h"
+#include "../Collision.cpp"
+#include "../constraint.h"
+
+
 
 std::vector<particule> particuleArray;
 float angle = 30;
 float duration = 0;
+
+std::vector<Rod> rods;
+std::vector<Cable> cables;
 
 //--------------------------------------------------------------
 void ofApp::setup() {
@@ -12,17 +19,47 @@ void ofApp::setup() {
 	ofBackground(0, 0, 0, 0);
 
 	TestVector::runTests();
+
+
+	particule p1({ 200, 300, 0 }, { 0, 0, 0 });
+	particule p2({ 300, 300, 0 }, { 0, 0, 0 });
+	p1.setMasse(10);
+	p2.setMasse(10);
+	p1.setGravity(9.81f);
+	p2.setGravity(9.81f);
+
+	particuleArray.push_back(p1);
+	particuleArray.push_back(p2);
+
+	rods.emplace_back(&particuleArray[0], &particuleArray[1], 100.0f);
 }
 
 //--------------------------------------------------------------
 void ofApp::update() {
+
+	float time = 1 / ofGetFrameRate();
+
+
+	 // 1️ Mise à jour des particules
 	for (auto & part : particuleArray) {
-		if (part.getPosition().y <= 600) {
-			float time = 1 / ofGetFrameRate();
-			part.computeForce();
-			part.EulerIntegration(time);
-			part.addTracePosition(part.getPosition());
-		}
+		part.computeForce();
+		part.EulerIntegration(time);
+		part.addTracePosition(part.getPosition());
+	}
+
+	// 2️ Détection des collisions
+	std::vector<Contact> contacts;
+	detectCollisions(particuleArray, contacts);
+	detectGroundContacts(particuleArray, contacts);
+
+	for (auto & r : rods)
+		r.checkConstraint(contacts);
+	for (auto & c : cables)
+		c.checkConstraint(contacts);
+
+	// 3️ Résolution des collisions
+	for (auto & c : contacts) {
+		resolveContact(c);
 	}
 }
 
@@ -38,15 +75,15 @@ void ofApp::draw() {
 
 	duration += 1 / ofGetFrameRate();
 	char msgTime[128];
-	sprintf(msgTime, "Dur�e de la simulation : %.2f (s)", duration);
+	sprintf(msgTime, "Durée de la simulation : %.2f (s)", duration);
 	ofDrawBitmapStringHighlight(msgTime, 100, 100);
 
 	char msgAngle[128];
-	sprintf(msgAngle, "Angle : %.f �", angle);
+	sprintf(msgAngle, "Angle : %.f °", angle);
 	ofDrawBitmapStringHighlight(msgAngle, 100, 120);
 
 	char cmd[256];
-	sprintf(cmd, "Commandes :\n\nLancer boule de feu : 'f'\nLancer balle : 'b'\nTirer laser : 'l'\nLancer boule de canon : 'c'\n\nModifier l'angle de tir : fl�che directionnelle up/dwn\n\nReset l'affichage : backspace");
+	sprintf(cmd, "Commandes :\n\nLancer boule de feu : 'f'\nLancer balle : 'b'\nTirer laser : 'l'\nLancer boule de canon : 'c'\n\nModifier l'angle de tir : flèche directionnelle up/dwn\n\nReset l'affichage : backspace");
 	ofDrawBitmapStringHighlight(cmd, 600, 100);
 }
 

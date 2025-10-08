@@ -7,9 +7,9 @@ public:
 	vect();
 	vect(float x, float y, float z);
 
-	vect operator+(vect & others);
+	vect operator+(const vect & others) const;
 	vect operator*(float constante);
-	vect operator-(vect & others);
+	vect operator-(const vect & others) const;
 	void operator+=(vect & others);
 
 	float ProduitScalaire(vect & others);

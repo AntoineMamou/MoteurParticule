@@ -19,6 +19,8 @@
     <ClCompile Include="testVector.cpp">
       <Filter>src</Filter>
     </ClCompile>
+    <ClCompile Include="Collision.cpp" />
+    <ClCompile Include="constraint.cpp" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="src">
@@ -41,6 +43,8 @@
     <ClInclude Include="testVector.h">
       <Filter>src</Filter>
     </ClInclude>
+    <ClInclude Include="Collision.h" />
+    <ClInclude Include="constraint.h" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="icon.rc" />

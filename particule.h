@@ -21,6 +21,8 @@ public:
 	void setGravity(float g);
 	void setDamping(float f);
 
+	void setVitesse(vect vit);
+
 	float getMasse();
 	float getGravity();
 	float getDamping();

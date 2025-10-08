@@ -116,6 +116,12 @@ void particule::setDamping(float f) {
 	damping = f;
 }
 
+
+void particule::setVitesse(vect vit) {
+	vitesse = vit;
+}
+
+
 float particule::getMasse() {
 	return masse;
 }

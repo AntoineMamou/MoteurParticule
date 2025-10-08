@@ -19,7 +19,7 @@ vect vect::operator*(float constante) {
 	return vect(x * constante, y * constante, z * constante);
 }
 
-vect vect::operator+(vect & others) {
+vect vect::operator+(const vect & others) const {
 	// Vector addition: adds corresponding components
 	return vect(x + others.x, y + others.y, z + others.z);
 }
@@ -31,7 +31,7 @@ void vect::operator+=(vect & other) {
 	z += other.z;
 }
 
-vect vect::operator-(vect & others) {
+vect vect::operator-(const vect & others) const {
 	// Vector subtraction: subtracts corresponding components
 	return vect(x - others.x, y - others.y, z - others.z);
 }
