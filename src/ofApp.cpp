@@ -6,7 +6,7 @@ std::vector<particule> particuleArray;
 std::vector<particule> blobArray;
 float angle = 30;
 float duration = 0;
-float speedBlob = 1000;
+float speedBlob = 10;
 
 //--------------------------------------------------------------
 void ofApp::setup() {
@@ -18,9 +18,9 @@ void ofApp::setup() {
 
 //--------------------------------------------------------------
 void ofApp::update() {
+	float time = 1 / ofGetFrameRate();
 	for (auto & part : particuleArray) {
 		if (part.getPosition().y <= 600) {
-			float time = 1 / ofGetFrameRate();
 			part.computeForce();
 			part.EulerIntegration(time);
 			part.addTracePosition(part.getPosition());
@@ -28,7 +28,6 @@ void ofApp::update() {
 	}
 
 	for (auto & part : blobArray){
-		float time = 1 / ofGetFrameRate();
 		part.computeForce();
 		part.EulerIntegration(time);
 
@@ -119,23 +118,24 @@ void ofApp::keyPressed(int key) {
 		blobArray.push_back(blob);
 	}
 
-	if (key == 'w') {
-		for (particule c : blobArray) {
-			c.applySpeed({0, -speedBlob, 0});
+	if (key == 's') {
+		for (auto & c : blobArray) {
+			c.applySpeed({ 0, -speedBlob, 0 });
+			
 		}
 	}
-	if (key == 's') {
-		for (particule c : blobArray) {
+	if (key == 'w') {
+		for (auto & c : blobArray) {
 			c.applySpeed({ 0, speedBlob, 0 });
 		}
 	}
 	if (key == 'a') {
-		for (particule c : blobArray) {
+		for (auto & c : blobArray) {
 			c.applySpeed({ -speedBlob, 0, 0 });
 		}
 	}
 	if (key == 'd') {
-		for (particule c : blobArray) {
+		for (auto & c : blobArray) {
 			c.applySpeed({ speedBlob, 0, 0 });
 		}
 	}
@@ -156,26 +156,29 @@ void ofApp::keyPressed(int key) {
 
 //--------------------------------------------------------------
 void ofApp::keyReleased(int key) {
-	if (key == 's') {
-		for (particule c : blobArray) {
+	
+	if (key == 'w') {
+		for (auto & c : blobArray) {
 			c.applySpeed({ 0, -speedBlob, 0 });
 		}
 	}
-	if (key == 'w') {
-		for (particule c : blobArray) {
+	if (key == 's') {
+		for (auto & c : blobArray) {
 			c.applySpeed({ 0, speedBlob, 0 });
 		}
 	}
-	if (key == 'd') {
-		for (particule c : blobArray) {
+	if (key == 'a') {
+		for (auto & c : blobArray) {
 			c.applySpeed({ -speedBlob, 0, 0 });
 		}
 	}
-	if (key == 'a') {
-		for (particule c : blobArray) {
+	if (key == 'd') {
+		for (auto & c : blobArray) {
 			c.applySpeed({ speedBlob, 0, 0 });
 		}
 	}
+
+	
 }
 
 //--------------------------------------------------------------

@@ -24,6 +24,7 @@ public:
 
 
 	void applySpeed(vect v);
+	void applyAcc(vect a);
 
 	float getMasse();
 	float getGravity();

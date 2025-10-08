@@ -169,3 +169,7 @@ void particule::drawTrace(ofColor color) {
 void particule::applySpeed(vect v) {
 	this->vitesse += v;
 }
+
+void particule::applyAcc(vect a) {
+	this->acceleration += a;
+}	
